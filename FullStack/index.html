@@ -1,0 +1,369 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskflow | Clarity, finally.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="announcement" id="announcement">
+        <p>Get ready to turn thinking into doing.</p>
+        <button type="button" id="announcement-close" aria-label="Close announcement">x</button>
+    </div>
+
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" href="#">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span class="brand-text">taskflow</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+                Menu
+            </button>
+
+            <nav class="main-nav" id="main-nav" aria-label="Main menu">
+                <a href="#features">Features</a>
+                <a href="#templates">Templates</a>
+                <a href="#company">Company</a>
+                <button class="nav-link" id="login-trigger" type="button">Log in</button>
+                <button class="btn btn-small btn-primary" id="start-free-trigger" type="button">Start for free</button>
+                <span class="user-badge is-hidden" id="user-badge" aria-live="polite"></span>
+                <button class="btn btn-small btn-ghost is-hidden" id="logout-trigger" type="button">Log out</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero reveal">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">Work + life, in one clear view</p>
+                    <h1>Clarity, finally.</h1>
+                    <p>
+                        Join 50+ million professionals who simplify work and life with the world&rsquo;s
+                        most flexible task and planning app.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" id="hero-start-trigger" type="button">Start for free</button>
+                        <a class="btn btn-ghost" href="#features">See features</a>
+                    </div>
+                    <div class="hero-reviews" aria-label="Review summary">374,000+ reviews on app stores</div>
+                </div>
+
+                <div class="hero-panel">
+                    <div class="mockup-shell">
+                        <aside class="mockup-sidebar" aria-label="Todo views">
+                            <button class="mockup-nav-btn" data-view="inbox" type="button">Inbox</button>
+                            <button class="mockup-nav-btn active" data-view="today" type="button">Today</button>
+                            <button class="mockup-nav-btn" data-view="upcoming" type="button">Upcoming</button>
+                            <button class="mockup-nav-btn" data-view="projects" type="button">Projects</button>
+                        </aside>
+                        <div class="mockup-content">
+                            <div class="todo-head">
+                                <h3 id="todo-title">Today</h3>
+                                <span id="todo-count">0 tasks</span>
+                            </div>
+
+                            <form id="todo-form" class="todo-form" aria-label="Add task">
+                                <input id="todo-input" name="todo" type="text" placeholder="Add a task" required>
+                                <select id="todo-project" aria-label="Task list">
+                                    <option value="today">Today</option>
+                                    <option value="inbox">Inbox</option>
+                                    <option value="upcoming">Upcoming</option>
+                                    <option value="projects">Projects</option>
+                                </select>
+                                <button type="submit">Add</button>
+                            </form>
+
+                            <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
+                            <p class="todo-empty" id="todo-empty">No tasks in this list yet.</p>
+                            <button class="todo-clear" id="clear-completed" type="button">Clear completed</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="proof reveal">
+            <div class="container proof-grid">
+                <blockquote>&ldquo;Single, straightforward, and super powerful.&rdquo;</blockquote>
+                <blockquote>&ldquo;The best to-do list app on the market.&rdquo;</blockquote>
+                <blockquote>&ldquo;Nothing short of stellar.&rdquo;</blockquote>
+            </div>
+        </section>
+
+        <section class="feature section reveal" id="features">
+            <div class="container split">
+                <div class="copy">
+                    <p class="eyebrow">Clear your mind</p>
+                    <h2>Capture tasks at the speed of thought</h2>
+                    <p>
+                        Type naturally, pin priorities, and convert notes to
+                        actionable tasks without switching context.
+                    </p>
+                </div>
+                <div class="visual visual-card visual-phone"></div>
+            </div>
+        </section>
+
+        <section class="feature section reveal" id="how-it-works">
+            <div class="container split reverse">
+                <div class="copy">
+                    <p class="eyebrow">Focus on what matters</p>
+                    <h2>Stay organized and focused</h2>
+                    <p>
+                        Keep Today, Upcoming, and project views aligned so
+                        your highest-impact work is always visible.
+                    </p>
+                </div>
+                <div class="visual visual-card visual-board"></div>
+            </div>
+        </section>
+
+        <section class="feature section reveal">
+            <div class="container split">
+                <div class="copy">
+                    <p class="eyebrow">Plan with confidence</p>
+                    <h2>Simplify your planning</h2>
+                    <p>
+                        Drag tasks on a calendar timeline, set recurring
+                        schedules, and unblock your week in minutes.
+                    </p>
+                </div>
+                <div class="visual visual-card visual-calendar"></div>
+            </div>
+        </section>
+
+        <section class="peek section reveal">
+            <div class="container">
+                <p class="eyebrow center">Take a peek</p>
+                <h2 class="center">A home for your team&rsquo;s tasks</h2>
+                <div class="peek-grid">
+                    <article class="peek-item">Mobile focus mode</article>
+                    <article class="peek-item">Project dashboard</article>
+                    <article class="peek-item">Watch companion</article>
+                    <article class="peek-item">Natural language input</article>
+                </div>
+            </div>
+        </section>
+
+        <section class="templates section reveal" id="templates">
+            <div class="container">
+                <h2 class="center">Kickstart your next project with templates</h2>
+                <p class="center templates-sub">
+                    Pick a category and start with a setup that already works.
+                </p>
+
+                <div class="template-filters" role="tablist" aria-label="Template categories">
+                    <button class="chip active" data-filter="all" type="button">All</button>
+                    <button class="chip" data-filter="work" type="button">Work</button>
+                    <button class="chip" data-filter="personal" type="button">Personal</button>
+                    <button class="chip" data-filter="education" type="button">Education</button>
+                    <button class="chip" data-filter="marketing" type="button">Marketing</button>
+                </div>
+
+                <div class="template-grid" id="template-grid">
+                    <article class="template-card" data-category="work">
+                        <h3>Client project tracker</h3>
+                        <p>Scope, milestones, and delivery checkpoints in one board.</p>
+                        <span>Work</span>
+                    </article>
+                    <article class="template-card" data-category="personal">
+                        <h3>Weekly routine planner</h3>
+                        <p>Morning, evening, and habit blocks with reminders.</p>
+                        <span>Personal</span>
+                    </article>
+                    <article class="template-card" data-category="education">
+                        <h3>Exam prep schedule</h3>
+                        <p>Break large syllabus topics into daily sessions.</p>
+                        <span>Education</span>
+                    </article>
+                    <article class="template-card" data-category="marketing">
+                        <h3>Campaign launch board</h3>
+                        <p>Track assets, owner status, and publication windows.</p>
+                        <span>Marketing</span>
+                    </article>
+                    <article class="template-card" data-category="work">
+                        <h3>Meeting agenda flow</h3>
+                        <p>Collect talking points and assign follow-up actions fast.</p>
+                        <span>Work</span>
+                    </article>
+                    <article class="template-card" data-category="personal">
+                        <h3>Moving checklist</h3>
+                        <p>Home move timeline from packing to utility transfer.</p>
+                        <span>Personal</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="ai section reveal">
+            <div class="container ai-grid">
+                <div class="ai-card">
+                    <p>AI in Taskflow</p>
+                    <h3>Plan faster with smart suggestions</h3>
+                    <button type="button" class="btn btn-dark">Play demo</button>
+                </div>
+                <div class="copy">
+                    <h2>Smart features that feel magical</h2>
+                    <p>
+                        Taskflow AI rewrites rough notes into clean task lists,
+                        suggests realistic due dates, and highlights blockers.
+                    </p>
+                    <a href="#company" class="text-link">Learn about our AI approach</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="mission section reveal" id="company">
+            <div class="container mission-grid">
+                <div class="copy">
+                    <p class="eyebrow">In it for the long haul</p>
+                    <h2>A task manager you can trust for life</h2>
+                    <p>
+                        Built for long-term reliability with transparent updates,
+                        export-ready data, and zero lock-in strategy.
+                    </p>
+                    <a href="#about" class="text-link">Read our long-term mission</a>
+                </div>
+                <div class="stats">
+                    <article>
+                        <h3>160+</h3>
+                        <p>countries</p>
+                    </article>
+                    <article>
+                        <h3>1M+</h3>
+                        <p>pro users</p>
+                    </article>
+                    <article>
+                        <h3>99.9%</h3>
+                        <p>uptime</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="portal section reveal" id="about">
+            <div class="container">
+                <h2 class="center">Resources and company pages</h2>
+                <p class="center templates-sub">Every footer link below jumps to a working target on this page.</p>
+                <div class="portal-grid">
+                    <article class="portal-card" id="pricing">
+                        <h3>Pricing</h3>
+                        <p>Simple plans for personal and team productivity. Start free and upgrade anytime.</p>
+                    </article>
+                    <article class="portal-card" id="help-center">
+                        <h3>Help center</h3>
+                        <p>Find setup guides, troubleshooting steps, and practical productivity walkthroughs.</p>
+                    </article>
+                    <article class="portal-card" id="integrations">
+                        <h3>Integrations</h3>
+                        <p>Connect Taskflow with email, calendar, chat apps, and your existing workflow tools.</p>
+                    </article>
+                    <article class="portal-card" id="developer-api">
+                        <h3>Developer API</h3>
+                        <p>Build custom automations with token auth, webhooks, and REST endpoints.</p>
+                    </article>
+                    <article class="portal-card" id="careers">
+                        <h3>Careers</h3>
+                        <p>Join our product, design, and engineering teams to shape the future of planning.</p>
+                    </article>
+                    <article class="portal-card" id="press">
+                        <h3>Press</h3>
+                        <p>Media resources, logos, announcements, and contact details for press inquiries.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta section reveal" id="cta">
+            <div class="container center">
+                <h2>Gain calmness and clarity with the world&rsquo;s favorite productivity app</h2>
+                <p>Join millions of users building better days with Taskflow.</p>
+                <button class="btn btn-primary" id="cta-start-trigger" type="button">Start for free</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <a class="brand" href="#">
+                    <span class="brand-mark" aria-hidden="true"></span>
+                    <span class="brand-text">taskflow</span>
+                </a>
+                <p>Join millions of people who organize work and life with clarity.</p>
+            </div>
+            <div>
+                <h4>Features</h4>
+                <a href="#how-it-works">How it works</a>
+                <a href="#templates">Templates</a>
+                <a href="#pricing">Pricing</a>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <a href="#help-center">Help center</a>
+                <a href="#integrations">Integrations</a>
+                <a href="#developer-api">Developer API</a>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="#about">About</a>
+                <a href="#careers">Careers</a>
+                <a href="#press">Press</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="auth-modal is-hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="auth-panel">
+            <button class="auth-close" id="auth-close" type="button" aria-label="Close login dialog">x</button>
+            <h3 id="auth-title">Welcome to Taskflow</h3>
+            <p class="auth-sub">Create an account or log in to sync your tasks in this browser.</p>
+
+            <div class="auth-tabs" role="tablist" aria-label="Authentication options">
+                <button class="auth-tab active" data-tab="login" type="button">Log in</button>
+                <button class="auth-tab" data-tab="signup" type="button">Create account</button>
+            </div>
+
+            <form class="auth-form" id="login-form" novalidate>
+                <label for="login-email">Email</label>
+                <input id="login-email" type="email" required autocomplete="email" placeholder="you@example.com">
+                <label for="login-password">Password</label>
+                <div class="password-row">
+                    <input id="login-password" type="password" required minlength="8" autocomplete="current-password" placeholder="Your password">
+                    <button class="password-toggle" type="button" data-target="login-password" aria-label="Show password">Show</button>
+                </div>
+                <button class="btn btn-primary" type="submit">Log in</button>
+            </form>
+
+            <form class="auth-form is-hidden" id="signup-form" novalidate>
+                <label for="signup-name">Name</label>
+                <input id="signup-name" type="text" required minlength="2" autocomplete="name" placeholder="Your name">
+                <label for="signup-email">Email</label>
+                <input id="signup-email" type="email" required autocomplete="email" placeholder="you@example.com">
+                <label for="signup-password">Password</label>
+                <div class="password-row">
+                    <input id="signup-password" type="password" required minlength="8" autocomplete="new-password" placeholder="8+ chars, upper, lower, number, symbol">
+                    <button class="password-toggle" type="button" data-target="signup-password" aria-label="Show password">Show</button>
+                </div>
+                <label for="signup-confirm-password">Confirm password</label>
+                <div class="password-row">
+                    <input id="signup-confirm-password" type="password" required minlength="8" autocomplete="new-password" placeholder="Re-enter your password">
+                    <button class="password-toggle" type="button" data-target="signup-confirm-password" aria-label="Show password">Show</button>
+                </div>
+                <button class="btn btn-primary" type="submit">Create account</button>
+            </form>
+
+            <p class="auth-message" id="auth-message" aria-live="polite"></p>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
