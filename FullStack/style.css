@@ -15,7 +15,6 @@
     --shadow-hover: 0 16px 36px rgba(115, 77, 53, 0.16);
     --content: min(1120px, calc(100% - 2.5rem));
 }
-xx
 
 * {
     box-sizing: border-box;
